@@ -1,10 +1,9 @@
-"""Training data: nine open laser-pain experiments (OpenNeuro). Trial matching checks are reused from experiments/02_pain. -> data/train.npz"""
-import os, re, sys
+"""Training data: nine open laser-pain experiments (OpenNeuro). -> data/train.npz"""
+import os, re
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '../experiments/02_pain')]
-import prep as old
+import match_trials as old
 from signal_steps import pulse_wave, T0, T1
 CH = old.COMMON + ['FP1', 'FP2']
 
@@ -31,6 +30,6 @@ def one(a):
 if __name__ == '__main__':
     with ProcessPoolExecutor(6) as ex: res = list(ex.map(one, old.files(), chunksize=4))
     good = [r for r in res if r[3]]; n = [len(r[3]['y']) for r in good]
-    np.savez(os.path.join(HERE, 'data/train.npz'), ch=CH, exp=np.repeat([r[0] for r in good], n), person=np.repeat([r[0] * 1000 + r[1] for r in good], n),
+    np.savez(os.environ.get('TRAIN_OUT', os.path.join(HERE, 'data/train.npz')), ch=CH, exp=np.repeat([r[0] for r in good], n), person=np.repeat([r[0] * 1000 + r[1] for r in good], n),
              **{k: np.concatenate([r[3][k] for r in good]) for k in ('wave', 'ptp', 'y', 'power', 'trial')})
     print('people', len(good), 'pulses', sum(n)); import collections; print(collections.Counter(r[2] for r in res))

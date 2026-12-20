@@ -2,7 +2,7 @@
 import json, os
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 import model as m
-HERE = os.path.dirname(os.path.abspath(__file__)); R = json.load(open(HERE + '/results/munich.json')); V = json.load(open(HERE + '/results/development.json')); N = json.load(open(HERE + '/results/network_development.json'))
+HERE = os.path.dirname(os.path.abspath(__file__)); R = json.load(open(HERE + '/results/munich.json')); V = json.load(open(HERE + '/results/development.json')); Q = json.load(open(HERE + '/results/posthoc.json'))
 plt.rcParams.update({'font.size': 11, 'axes.spines.top': False, 'axes.spines.right': False}); A, G = '#c92a14', '#8f7a75'
 
 
@@ -12,7 +12,7 @@ def rows(ax, items, xlabel):
 
 
 S = R['scores']; f, ax = plt.subplots(figsize=(8, 4.2))
-rows(ax, [('Transformer, 6 sensors (main)', S['transformer'], A), ('Linear, 6 sensors', S['6 sensors'], A), ('Linear, no timing calibration', S['6 sensors, no timing'], A), ('Main, blinks also removed', S['beyond blinks'], A), ('Main, skin response also removed', S['beyond skin'], A), ('Skin response alone', S['skin alone'], G), ('Main, shuffled ratings', S['shuffled'], G)], 'Link with felt pain at equal laser strength (0 = none), mean and 95% interval')
+rows(ax, [('Transformer, 6 sensors (main)', S['transformer'], A), ('Linear, 6 sensors', S['6 sensors'], A), ('Linear, labs not lined up in training', S['6 sensors, no timing'], A), ('Main, blinks also removed', S['beyond blinks'], A), ('Main, skin response also removed', S['beyond skin'], A), ('Skin response alone', S['skin alone'], G), ('EEG + skin (checked afterwards)', Q['EEG + skin 1-4 s'], G), ('Main, shuffled ratings', S['shuffled'], G)], 'Link with felt pain at equal laser strength')
 ax.set_title(f"Munich test: {R['people']} people, {R['scored_pulses']:,} pulses", loc='left'); f.tight_layout(); f.savefig(HERE + '/results/fig1_munich.png', dpi=160)
 f, ax = plt.subplots(figsize=(8, 4.6)); names = list(m.SETS)
 for i, n in enumerate(names[::-1]):
