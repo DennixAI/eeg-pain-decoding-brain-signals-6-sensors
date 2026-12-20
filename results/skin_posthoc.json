@@ -1,0 +1,90 @@
+{
+ "cue": {
+  "EEG": {
+   "mean": 0.3351,
+   "lo": 0.2782,
+   "hi": 0.3933,
+   "n": 48
+  },
+  "EEG, drift removed": {
+   "mean": 0.3336,
+   "lo": 0.2768,
+   "hi": 0.3909,
+   "n": 48
+  },
+  "skin": {
+   "mean": 0.3068,
+   "lo": 0.257,
+   "hi": 0.3595,
+   "n": 48
+  },
+  "skin, drift removed": {
+   "mean": 0.3113,
+   "lo": 0.2607,
+   "hi": 0.3637,
+   "n": 48
+  },
+  "both": {
+   "mean": 0.3861,
+   "lo": 0.3312,
+   "hi": 0.442,
+   "n": 48
+  },
+  "both, drift removed": {
+   "mean": 0.3881,
+   "lo": 0.3334,
+   "hi": 0.4437,
+   "n": 48
+  },
+  "EEG against the NEXT pulse's rating": {
+   "mean": 0.0607,
+   "lo": 0.0309,
+   "hi": 0.0909,
+   "n": 48
+  }
+ },
+ "alert": {
+  "EEG": {
+   "mean": 0.1978,
+   "lo": 0.1506,
+   "hi": 0.2454,
+   "n": 51
+  },
+  "EEG, drift removed": {
+   "mean": 0.1845,
+   "lo": 0.1395,
+   "hi": 0.2288,
+   "n": 51
+  },
+  "skin": {
+   "mean": 0.2038,
+   "lo": 0.14,
+   "hi": 0.2679,
+   "n": 51
+  },
+  "skin, drift removed": {
+   "mean": 0.1854,
+   "lo": 0.1191,
+   "hi": 0.2496,
+   "n": 51
+  },
+  "both": {
+   "mean": 0.2679,
+   "lo": 0.2138,
+   "hi": 0.3229,
+   "n": 51
+  },
+  "both, drift removed": {
+   "mean": 0.2493,
+   "lo": 0.2005,
+   "hi": 0.2992,
+   "n": 51
+  },
+  "EEG against the NEXT pulse's rating": {
+   "mean": 0.1471,
+   "lo": 0.0982,
+   "hi": 0.1943,
+   "n": 51
+  }
+ }
+}

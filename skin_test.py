@@ -91,4 +91,4 @@ if __name__ == '__main__':
         flag = HERE + '/results/SKIN_OPENED'; git = lambda *a: subprocess.run(['git', '-C', HERE, *a], capture_output=True, text=True, check=True).stdout
         mine = ['PROTOCOL_SKIN.md', 'skin_test.py', 'skin_extract.py', 'skin_index.json', 'signal_steps.py', 'model.py', 'net.py', 'munich_test.py', 'munich_extract.py', 'frozen']
         dirty = git('status', '--porcelain', '--untracked-files=all', '--', *mine); assert not dirty, 'commit first:\n' + dirty; assert all(git('ls-files', '--', f) for f in mine); assert not os.path.exists(flag), 'already opened'
-        open(flag, 'w').write(git('rev-parse', 'HEAD')); out = {s: test(s) for s in ('cue', 'alert')}; json.dump(out, open(HERE + '/results/skin.json', 'w'), indent=1)
+        open(flag, 'w').write(git('rev-parse', 'HEAD')); out = {s: test(s) for s in ('cue', 'alert')}; json.dump(out, open(HERE + '/results/skin.json', 'w'), indent=1, default=float)

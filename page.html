@@ -20,14 +20,16 @@ p{margin:.7em 0 0;max-width:66ch}a{color:inherit}
 .bar{height:10px;background:#ffffff40;margin:10px 0 8px}.bar i{display:block;height:100%;background:#fff;width:0}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
 button{font:600 16px Archivo,system-ui,sans-serif;min-height:44px;padding:0 18px;border:2px solid #fff;background:none;color:#fff;cursor:pointer;border-radius:3px}button.main,button[aria-pressed=true]{background:#fff;color:var(--deep)}button:focus-visible{outline:3px solid #ffd0c4;outline-offset:2px}
-#skin{margin-top:22px}.sk{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 80px;gap:16px;align-items:center;margin-top:12px}.sk i{display:block;height:34px;background:#fff}.sk b.n{font-size:28px}
+#skin{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}#skin h3{margin:0;font-size:18px}#skin small{font-size:14px;display:block;min-height:2.8em;line-height:1.4}.sk{margin-top:12px}.sk span{font-size:14px;display:flex;justify-content:space-between;align-items:baseline}.sk b.n{font-size:24px}.sk div{position:relative;height:20px}.sk i{position:absolute;left:0;top:0;height:20px;background:#ffffff8c}.sk.top3 i{background:#fff}.sk u{position:absolute;top:9px;height:2px;background:var(--deep)}
+#cue{margin-top:24px;display:grid;gap:18px}.cu{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 20px;align-items:center}.cu b{grid-row:span 2}.cu div{display:flex;align-items:center;gap:10px;font-size:14px}.cu i{display:block;height:16px;background:var(--hot);flex:none;min-width:2px}.cu .las i{background:var(--line)}
 #strip{width:100%;height:100px;display:block;margin-top:4px}
 .claims{margin-top:22px}.cl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 92px;gap:8px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.cl small{color:var(--soft);font-size:14px;display:block}
 .cl svg{width:100%;height:44px;display:block}.tag{font-weight:600;text-align:right}.tag.y{color:var(--hot)}.tag.no{color:var(--soft)}
 .big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:26px}.big b.n{font-size:clamp(28px,4.4vw,48px);display:block}.big span{font-size:14px;line-height:1.4;display:block;margin-top:6px;color:var(--soft)}
 .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 18px;margin-top:24px}.map svg{width:100%;max-width:170px;display:block}.map b{font-size:20px;display:block}.map span{font-size:14px}.map em{font-style:normal;font-size:13px;color:var(--soft)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}.two h2{grid-column:1/-1}.two h3{margin:0;font-size:18px}.two p{margin-top:4px}
-@media(max-width:640px){.sk{grid-template-columns:minmax(0,1fr) 64px}.sk span{grid-column:1/-1}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.read>:first-child{grid-column:1/-1}.big,.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.cl{grid-template-columns:minmax(0,1fr) 84px}.cl>:nth-child(2){grid-column:1/-1;order:3}}
+@media(max-width:760px){#skin{grid-template-columns:minmax(0,1fr)}#skin small{min-height:0}.cu{grid-template-columns:minmax(0,1fr)}.cu b{grid-row:auto}}
+@media(max-width:640px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}.read>:first-child{grid-column:1/-1}.big,.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.cl{grid-template-columns:minmax(0,1fr) 84px}.cl>:nth-child(2){grid-column:1/-1;order:3}}
 </style></head><body>
 <section class="band"><div class="in"><h1>__TITLE__</h1><p>__LEAD__</p></div></section>
 
@@ -43,11 +45,12 @@ button{font:600 16px Archivo,system-ui,sans-serif;min-height:44px;padding:0 18px
 </div></section>
 
 <section class="band"><div class="in"><h2>__RESULT_HEAD__</h2><p>__RESULT_TEXT__</p><div class="big" id="big"></div><div class="claims" id="claims"></div></div></section>
-<section class="band hot"><div class="in"><h2>__SKIN_HEAD__</h2><p>__SKIN_TEXT__</p><div id="skin"></div></div></section>
+<section class="band hot"><div class="in"><h2>__SKIN_HEAD__</h2><p>__SKIN_TEXT__</p><div id="skin"></div><p style="font-size:14px;margin-top:20px">Thin line: 95% interval.</p></div></section>
+<section class="band"><div class="in"><h2>__CUE_HEAD__</h2><p>__CUE_TEXT__</p><div id="cue"></div><p style="font-size:14px;color:var(--soft);margin-top:18px">Size of each effect, in units of a person's own pulse-to-pulse spread.</p></div></section>
 <section class="band tint"><div class="in"><h2>__MAP_HEAD__</h2><p>__MAP_TEXT__</p><div class="map" id="map"></div></div></section>
 <section class="band"><div class="in two">__LIMITS__</div></section>
 <script>{
-const D=__DEMO__,C=__CLAIMS__,B=__BIG__,M=__MAP__,K=__SKIN__,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D=__DEMO__,C=__CLAIMS__,B=__BIG__,M=__MAP__,K=__SKIN__,U=__CUE__,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P=D.pulses,LV=[...new Set(P.map(p=>p.laser))].sort(),name=l=>LV.length==2?(l==LV[0]?'Weaker':'Stronger'):l+' J';
 let i=10,timer=0,only=false,prog=1,raf=0;
 const rank=(v,a)=>a.length?a.filter(x=>x<v).length/a.length+a.filter(x=>x===v).length/a.length/2:null,pc=v=>v==null?'–':Math.round(v*100)+'%';
@@ -66,7 +69,8 @@ $('big').innerHTML=B.map(b=>`<div><b class="n">${b[0]}</b><span>${b[1]}</span></
 $('claims').innerHTML=C.map((c,k)=>`<div class="cl"><div><b>${c.name}</b><small>${c.note}</small></div><svg id="c${k}" role="img" aria-label="${c.mean} from ${c.lo} to ${c.hi}"></svg><div class="tag ${c.ok?'y':'no'}">${c.ok?'Passed':'Failed'}</div></div>`).join('');
 function claims(){const lo=__LO__,hi=__HI__;C.forEach((c,k)=>{const s=$('c'+k),w=s.clientWidth,X=v=>8+(v-lo)/(hi-lo)*(w-16);s.setAttribute('viewBox',`0 0 ${w} 44`);s.innerHTML=`<line x1="${X(0)}" x2="${X(0)}" y1="4" y2="40" stroke="var(--soft)"/><line x1="${X(c.bar)}" x2="${X(c.bar)}" y1="10" y2="34" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/><line x1="${X(c.lo)}" x2="${X(c.hi)}" y1="26" y2="26" stroke="var(--hot)" stroke-width="5"/><circle cx="${X(c.mean)}" cy="26" r="8" fill="var(--hot)"/><text x="${Math.min(Math.max(X(c.mean),22),w-22)}" y="13" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${c.mean>=0?'+':'−'}${Math.abs(c.mean).toFixed(3)}</text>`})}
 const XY={FZ:[50,30],CZ:[50,50],PZ:[50,70],OZ:[50,88],T7:[12,50],T8:[88,50],C3:[31,50],C4:[69,50],CP1:[40,60],CP2:[60,60],F3:[34,32],F4:[66,32],P3:[34,68],P4:[66,68],O1:[38,86],O2:[62,86],F7:[19,28],F8:[81,28],P7:[19,72],P8:[81,72]};
-$('skin').innerHTML=K.map(k=>`<div class="sk"><span>${k[0]}</span><div><i style="width:${k[1]/.32*100}%"></i></div><b class="n">${k[1].toFixed(2)}</b></div>`).join('');
+$('skin').innerHTML=K.map(g=>`<div><h3>${g.name}</h3><small>${g.note}</small>${g.rows.map((r,j)=>`<div class="sk${j==2?' top3':''}"><span>${r[0]}<b class="n">${r[1].toFixed(2)}</b></span><div><i style="width:${r[1]/.45*100}%"></i><u style="left:${r[2]/.45*100}%;width:${(r[3]-r[2])/.45*100}%"></u></div></div>`).join('')}</div>`).join('');
+$('cue').innerHTML=U.map(u=>`<div class="cu"><b>${u[0]}</b><div><i style="width:${u[1]*62}%"></i><span>${u[1].toFixed(2)} from the cue</span></div><div class="las"><i style="width:${u[2]*62}%"></i><span>${u[2].toFixed(2)} from a stronger laser</span></div></div>`).join('');
 $('map').innerHTML=M.map(m=>`<div><svg viewBox="-4 -8 108 112" aria-hidden="true"><path d="M43 3 50 -6 57 3" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="50" cy="50" r="48" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>${(m.at.length?m.at:Object.keys(XY)).map(c=>`<circle cx="${XY[c][0]}" cy="${XY[c][1]}" r="${m.at.length?6:3.4}" fill="var(--hot)"/>`).join('')}</svg><b>${m.munich.toFixed(2)}</b><span>${m.name}</span><br><em>training labs ${m.dev.toFixed(2)}</em></div>`).join('');
 show();claims()
 }</script></body></html>
