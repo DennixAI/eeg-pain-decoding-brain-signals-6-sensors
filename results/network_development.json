@@ -1,0 +1,33 @@
+{
+ "linear": {
+  "mean": 0.2581,
+  "lo": 0.2329,
+  "hi": 0.2836,
+  "n": 547
+ },
+ "transformer": {
+  "mean": 0.2894,
+  "lo": 0.2644,
+  "hi": 0.3149,
+  "n": 547
+ },
+ "average": {
+  "mean": 0.2826,
+  "lo": 0.2576,
+  "hi": 0.3083,
+  "n": 547
+ },
+ "transformer minus linear": {
+  "mean": 0.0314,
+  "lo": 0.0203,
+  "hi": 0.0426,
+  "n": 547
+ },
+ "average minus linear": {
+  "mean": 0.0246,
+  "lo": 0.019,
+  "hi": 0.0304,
+  "n": 547
+ },
+ "parameters": 32065
+}
