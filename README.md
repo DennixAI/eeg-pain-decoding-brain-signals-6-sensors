@@ -46,8 +46,23 @@ Rules, pass marks and code were committed (`84523b5`) before opening the ratings
 - **Weak points:** same lab as Munich. In the back-up study people said the rating 1-3 s after the pulse, inside the skin window. The EEG score there also follows the *next* pulse's rating (0.15). Ratings are not attached to the wrong pulse: they do not follow the previous pulse's laser strength (-0.03). I have no tested explanation.
 - **Saving error:** the test printed and logged every number, then crashed while writing the JSON file. `skin_posthoc.py` rewrote it and checks that it is identical to `results/skin_log.txt`.
 
+## Why the score is modest
+Checked after both tests (`diagnose.py`), on the training experiments with the tested lab held out. Average of three runs each.
+
+| Change | Score | Difference from the current model (0.288) |
+|---|---|---|
+| EEGNet, 1,081 parameters | 0.292 | +0.005 [-0.003, 0.012] |
+| CNN without transformer, 23,585 | 0.292 | +0.005 [-0.003, 0.012] |
+| Transformer 22 times bigger, 712,705 | 0.290 | +0.003 [-0.004, 0.010] |
+| Trained only on what laser strength does not explain | 0.252 | -0.035 [-0.048, -0.024] |
+| Munich's 165 people added to training | 0.296 | +0.008 [-0.004, 0.020] |
+| Trained on other people from the same labs | 0.304 | +0.017 [0.008, 0.025] |
+| 10% / 25% / 50% of the people | 0.242 / 0.251 / 0.265 | -0.045 / -0.037 / -0.023 |
+
+The design hardly matters, and more data of the same kind adds little. Every design saw the same input (six sensors, 1 s, 1-30 Hz), so this says nothing about other inputs.
+
 ## Method
-- **Training:** nine open laser-pain experiments, 548 people, 23,468 rated pulses. People whose recording and ratings did not match were left out.
+- **Training:** seven open laser-pain experiments, 548 people, 23,468 rated pulses. People whose recording and ratings did not match were left out. Nine experiments were loaded, but two (ds005284, ds005289) have at most 16 rated pulses per person, under the minimum of 18, so nobody from them was used. The frozen protocol says nine; that was my mistake and changes no score.
 - **Test:** PainLabMunich, 165 people, 327 sessions about a month apart, 22,867 scored pulses. Raw EEG, with no cleaning and nothing excluded for bad signal.
 - **Input:** 2.5 s around each pulse, 1-30 Hz, six sensors referenced to their own average. The first 10 pulses, without their ratings, set timing, offset and gain. They are never scored.
 - **Model:** two convolutions and a two-layer transformer, 32,065 parameters, average of five runs. Baseline: ridge regression.
