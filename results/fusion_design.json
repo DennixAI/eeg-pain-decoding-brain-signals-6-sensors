@@ -1,0 +1,128 @@
+{
+ "EEG": {
+  "mean": 0.2172,
+  "lo": 0.1941,
+  "hi": 0.2406,
+  "n": 165
+ },
+ "skin": {
+  "mean": 0.2487,
+  "lo": 0.2231,
+  "hi": 0.2737,
+  "n": 165
+ },
+ "live, skin weight 0.5": {
+  "mean": 0.2659,
+  "lo": 0.2429,
+  "hi": 0.2885,
+  "n": 165
+ },
+ "live, skin weight 0.75": {
+  "mean": 0.2742,
+  "lo": 0.2514,
+  "hi": 0.2968,
+  "n": 165
+ },
+ "live, skin weight 1.0": {
+  "mean": 0.278,
+  "lo": 0.2549,
+  "hi": 0.3007,
+  "n": 165
+ },
+ "live, skin weight 1.5": {
+  "mean": 0.2794,
+  "lo": 0.2562,
+  "hi": 0.3022,
+  "n": 165
+ },
+ "live, skin weight 2.0": {
+  "mean": 0.2778,
+  "lo": 0.2545,
+  "hi": 0.3009,
+  "n": 165
+ },
+ "live, spread only": {
+  "mean": 0.2825,
+  "lo": 0.2593,
+  "hi": 0.3057,
+  "n": 165
+ },
+ "live, spread of last 20": {
+  "mean": 0.2685,
+  "lo": 0.2461,
+  "hi": 0.2909,
+  "n": 165
+ },
+ "live, sqrt skin": {
+  "mean": 0.275,
+  "lo": 0.2532,
+  "hi": 0.2964,
+  "n": 165
+ },
+ "first 10 only": {
+  "mean": 0.2744,
+  "lo": 0.2509,
+  "hi": 0.2982,
+  "n": 165
+ },
+ "pairs: live, spread only": {
+  "mean": 0.6127,
+  "lo": 0.6032,
+  "hi": 0.6223,
+  "n": 165
+ },
+ "power": {
+  "both - EEG, 48 people": 0.973,
+  "both - EEG, 99 people": 1.0,
+  "both - EEG, 165 people": 1.0,
+  "both - skin, 48 people": 0.257,
+  "both - skin, 99 people": 0.444,
+  "both - skin, 165 people": 0.648,
+  "EEG > 0.10, 48 people": 0.986,
+  "EEG > 0.10, 99 people": 1.0,
+  "EEG > 0.10, 165 people": 1.0
+ },
+ "EEG beyond skin, first session": {
+  "mean": 0.1673,
+  "lo": 0.1401,
+  "hi": 0.1948,
+  "n": 165
+ },
+ "share of sessions with a flat skin signal": 0.306,
+ "flat skin: EEG": {
+  "mean": 0.1717,
+  "lo": 0.1292,
+  "hi": 0.2153,
+  "n": 78
+ },
+ "flat skin: skin": {
+  "mean": 0.1403,
+  "lo": 0.1012,
+  "hi": 0.1803,
+  "n": 78
+ },
+ "flat skin: live, spread only": {
+  "mean": 0.1812,
+  "lo": 0.1407,
+  "hi": 0.2217,
+  "n": 78
+ },
+ "normal skin: EEG": {
+  "mean": 0.2502,
+  "lo": 0.2239,
+  "hi": 0.2756,
+  "n": 142
+ },
+ "normal skin: skin": {
+  "mean": 0.2918,
+  "lo": 0.2659,
+  "hi": 0.3184,
+  "n": 142
+ },
+ "normal skin: live, spread only": {
+  "mean": 0.3338,
+  "lo": 0.3088,
+  "hi": 0.3569,
+  "n": 142
+ }
+}

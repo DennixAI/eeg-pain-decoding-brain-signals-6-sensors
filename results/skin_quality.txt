@@ -1,0 +1,8 @@
+
+cue: people 48, pulses 7679 (per person 159-160), strength unknown 0, skin missing 0
+  average at Cz: low -3.7 uV at 0.20 s, high 2.1 uV at 0.32 s | timing shift median -5.0 ms, at the limit 0.06
+  refused pulses 0.000 | flat skin: 17% | median skin rise 0.128 uS | dead six-sensor channels [] | reaction time median n/a
+
+alert: people 51, pulses 3059 (per person 59-60), strength unknown 0, skin missing 0
+  average at Cz: low -5.1 uV at 0.18 s, high 4.1 uV at 0.30 s | timing shift median -40.0 ms, at the limit 0.08
+  refused pulses 0.000 | flat skin: 33% | median skin rise 0.097 uS | dead six-sensor channels [] | reaction time median 0.42
