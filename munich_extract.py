@@ -3,7 +3,7 @@
 Signals go to eeg/, ratings to labels/, so signal quality can be checked before any rating is opened.
 usage: munich_extract.py [--part 0/2] [--first 4]
 """
-import argparse, hashlib, http.client, json, os, re, shutil, time, urllib.request as u
+import argparse, hashlib, http.client, json, os, re, shutil, socket, time, urllib.request as u
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from signal_steps import pulse_wave, T0, T1
@@ -73,5 +73,6 @@ if __name__ == '__main__':
     for d in (OUT + '/eeg', OUT + '/labels', TMP): os.makedirs(d, exist_ok=True)
     i, n = map(int, a.part.split('/')); jobs = sorted(json.load(open('munich_index.json')).items())[i::n]; jobs = jobs[:a.first] if a.first else jobs
     print(len(jobs), 'recordings', flush=True)
+    socket.gethostbyname('files.osf.io')          # stop at once if the job has no internet
     with ThreadPoolExecutor(a.workers) as ex: log = dict(ex.map(recording, jobs))
     json.dump(log, open(f'{OUT}/extract_log_{i}.json', 'w'), indent=1)
