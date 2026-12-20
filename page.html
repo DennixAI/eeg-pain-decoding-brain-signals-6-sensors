@@ -20,7 +20,7 @@ p{margin:.7em 0 0;max-width:66ch}a{color:inherit}
 .bar{height:10px;background:#ffffff40;margin:10px 0 8px}.bar i{display:block;height:100%;background:#fff;width:0}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
 button{font:600 16px Archivo,system-ui,sans-serif;min-height:44px;padding:0 18px;border:2px solid #fff;background:none;color:#fff;cursor:pointer;border-radius:3px}button.main,button[aria-pressed=true]{background:#fff;color:var(--deep)}button:focus-visible{outline:3px solid #ffd0c4;outline-offset:2px}
-#strip{width:100%;height:120px;display:block;margin-top:18px}
+#strip{width:100%;height:100px;display:block;margin-top:4px}
 .claims{margin-top:22px}.cl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 92px;gap:8px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.cl small{color:var(--soft);font-size:14px;display:block}
 .cl svg{width:100%;height:44px;display:block}.tag{font-weight:600;text-align:right}.tag.y{color:var(--hot)}.tag.no{color:var(--soft)}
 .big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:26px}.big b.n{font-size:clamp(28px,4.4vw,48px);display:block}.big span{font-size:14px;line-height:1.4;display:block;margin-top:6px;color:var(--soft)}
@@ -37,6 +37,7 @@ button{font:600 16px Archivo,system-ui,sans-serif;min-height:44px;padding:0 18px
 <div><small>The model ranks this pulse above</small><b class="n" id="mr">–</b><div class="bar"><i id="mb"></i></div><small>of the earlier pulses</small></div>
 <div><small>The person ranked it above</small><b class="n" id="pr">–</b><div class="bar"><i id="pb"></i></div><small id="said"></small></div></div>
 <div class="ctl"><button class="main" id="play">Play</button><button id="next">Next pulse</button><button id="same" aria-pressed="false">Show one laser strength only</button></div>
+<p style="font-size:14px;margin-top:18px">Each bar is one pulse. Height: the model's ranking. Colour: the person's rating, from pale (low) to dark (high).</p>
 <svg id="strip" role="img" aria-label="Every pulse so far: the model's score against the person's rating"></svg>
 </div></section>
 
@@ -51,14 +52,14 @@ const rank=(v,a)=>a.length?a.filter(x=>x<v).length/a.length+a.filter(x=>x===v).l
 const used=()=>P.slice(10,i+1).filter(p=>p.score!=null&&(!only||p.laser==P[i].laser));
 function trace(){const s=$('trace'),w=s.clientWidth,h=250,t=P[i].trace,m=Math.max(30,...t.map(Math.abs)),X=k=>k/120*w,Y=v=>h/2+10-v/m*(h/2-34),n=Math.max(2,Math.round(prog*120));
 s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=`<line x1="0" x2="${w}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff55"/><rect x="${X(20)-3}" y="22" width="6" height="${h-44}" fill="#ffd9cf"/><text x="${X(20)+10}" y="34" fill="#fff" font-size="14">laser hits the hand</text>${[.25,.5,.75].map(q=>`<text x="${X(20+q*100)}" y="${h-4}" fill="#fff" font-size="13" text-anchor="middle">${q} s</text>`).join('')}<path d="${t.slice(0,n).map((v,k)=>(k?'L':'M')+X(k).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>`}
-function strip(){const s=$('strip'),w=s.clientWidth,h=120,a=used();s.setAttribute('viewBox',`0 0 ${w} ${h}`);const r=k=>a.map(p=>p[k]).slice().sort((x,y)=>x-y),S=r('score'),N=P.length-10,bw=w/N;
-s.innerHTML=`<text x="0" y="12" fill="#fff" font-size="13">Each bar is one pulse. Height: the model's ranking. Colour: the person's rating (pale = low, dark = high).</text>`+P.slice(10,i+1).map((p,k)=>{if(p.score==null||(only&&p.laser!=P[i].laser))return'';const q=(S.indexOf(p.score)+1)/S.length*88+4,c=p.pain/10;return`<rect x="${k*bw+.5}" y="${h-q}" width="${Math.max(bw-1.5,1)}" height="${q}" fill="rgb(${255-c*215},${225-c*220},${215-c*212})"/>`}).join('')}
+function strip(){const s=$('strip'),w=s.clientWidth,h=100,a=used();s.setAttribute('viewBox',`0 0 ${w} ${h}`);const r=k=>a.map(p=>p[k]).slice().sort((x,y)=>x-y),S=r('score'),N=P.length-10,bw=w/N;
+s.innerHTML=P.slice(10,i+1).map((p,k)=>{if(p.score==null||(only&&p.laser!=P[i].laser))return'';const q=(S.indexOf(p.score)+1)/S.length*88+4,c=p.pain/10;return`<rect x="${k*bw+.5}" y="${h-q}" width="${Math.max(bw-1.5,1)}" height="${q}" fill="rgb(${255-c*215},${225-c*220},${215-c*212})"/>`}).join('')}
 function show(){const p=P[i],a=used().slice(0,-1);$('where').textContent=`Pulse ${i+1} of ${P.length}`;$('laser').textContent=name(p.laser);$('state').textContent=prog<1?'listening…':'answer ready 1.5 s after the pulse';
 const done=prog>=1,m=done?rank(p.score,a.map(x=>x.score)):null,r=done?rank(p.pain,a.map(x=>x.pain)):null;$('mr').textContent=pc(m);$('pr').textContent=pc(r);$('mb').style.width=(m||0)*100+'%';$('pb').style.width=(r||0)*100+'%';$('said').textContent=done?`of the earlier pulses, saying ${p.pain} out of 10`:'waiting for their rating';trace();if(done)strip()}
 function go(k){i=k<10?10:k%P.length||10;if(i<10)i=10;cancelAnimationFrame(raf);if(still){prog=1;show();return}const t0=performance.now();prog=.01;const f=t=>{prog=Math.min(1,(t-t0)/900);show();if(prog<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 function nxt(){let k=i+1;while(only&&k<P.length&&P[k].laser!=P[i].laser)k++;go(k>=P.length?10:k)}
 $('next').onclick=nxt;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('play').textContent='Play'}else{nxt();timer=setInterval(nxt,2200);$('play').textContent='Pause'}};$('same').onclick=e=>{only=!only;e.target.setAttribute('aria-pressed',only);show()};
-i=59;const ro=new ResizeObserver(()=>{show();claims()});ro.observe($('trace'));
+i=109;const ro=new ResizeObserver(()=>{show();claims()});ro.observe($('trace'));
 $('big').innerHTML=B.map(b=>`<div><b class="n">${b[0]}</b><span>${b[1]}</span></div>`).join('');
 $('claims').innerHTML=C.map((c,k)=>`<div class="cl"><div><b>${c.name}</b><small>${c.note}</small></div><svg id="c${k}" role="img" aria-label="${c.mean} from ${c.lo} to ${c.hi}"></svg><div class="tag ${c.ok?'y':'no'}">${c.ok?'Passed':'Failed'}</div></div>`).join('');
 function claims(){const lo=__LO__,hi=__HI__;C.forEach((c,k)=>{const s=$('c'+k),w=s.clientWidth,X=v=>8+(v-lo)/(hi-lo)*(w-16);s.setAttribute('viewBox',`0 0 ${w} 44`);s.innerHTML=`<line x1="${X(0)}" x2="${X(0)}" y1="4" y2="40" stroke="var(--soft)"/><line x1="${X(c.bar)}" x2="${X(c.bar)}" y1="10" y2="34" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/><line x1="${X(c.lo)}" x2="${X(c.hi)}" y1="26" y2="26" stroke="var(--hot)" stroke-width="5"/><circle cx="${X(c.mean)}" cy="26" r="8" fill="var(--hot)"/><text x="${Math.min(Math.max(X(c.mean),22),w-22)}" y="13" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${c.mean>=0?'+':'−'}${Math.abs(c.mean).toFixed(3)}</text>`})}
